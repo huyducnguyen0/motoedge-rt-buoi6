@@ -1,8 +1,8 @@
-# MotoEdge RT
+# Hướng dẫn học MotoEdge RT từ đầu
 
 Ứng dụng dự kiến đếm lượt xe máy qua vạch trong video giao thông trên Android Snapdragon, đồng thời thử bộ lập lịch chọn lúc chạy detector để cân bằng số đếm và thời gian xử lý.
 
-Hiện có bản Python xử lý ảnh và video, tracker baseline, đếm qua vạch và ba chế độ gọi detector. Bản Android dùng Java, ONNX Runtime CPU, có video mẫu tích hợp và tính năng xuất log. Kết quả Windows đã được kiểm tra trên clip 20 giây. APK 0.2.0 đã build thành công, kiểm tra chữ ký, hoàn thành lint với 0 lỗi và kiểm tra lõi Java trên JVM. Lint còn các cảnh báo về bản công cụ, cấu hình nền tảng và chuỗi giao diện. Chạy thực tế trên QDC, đo hiệu năng thiết bị, đánh giá nhãn thật và tối ưu NPU là các phần còn cần làm.
+Phiên bản 0.3.0 có bản Python xử lý ảnh/video và APK Android đã chạy trên QDC. Hướng dẫn này giải thích từng bước từ tensor đầu vào đến tracking, bộ đếm và phép đo. Kết quả cuối cùng được lưu trong báo cáo và thư mục evidence. Việc đánh giá độ chính xác đếm bằng nhãn độc lập và tối ưu NPU là các hướng phát triển tiếp.
 
 ## Các mốc thực hành
 
@@ -20,7 +20,7 @@ Mỗi mốc gồm giải thích đầu vào và đầu ra, chạy mã nguồn, �
 
 ## Bài thực hành 1
 
-Model nằm ở `D:\AI\EdgeAI\yolo26n.onnx`. Chương trình mặc định tìm model ở thư mục cha của dự án nên có thể chuyển cả thư mục EdgeAI sang nơi khác. Khi đưa repo lên GitHub, cần bổ sung đường dẫn tải model và thông tin nguồn model. SHA-256 của model đã chạy được ghi trong mỗi `results.json` để đối chiếu.
+Model của bộ nộp nằm trong `models/yolo26n.onnx`. Khi clone GitHub, dùng `download_artifacts.py` để tải đúng file và xác minh SHA-256. Chương trình cũng hỗ trợ model ở thư mục cha như bài thực hành trước. SHA-256 của model đã chạy được ghi trong mỗi `results.json` để đối chiếu.
 
 Ảnh mẫu nằm ở `data/street.jpg`. Chương trình nhận ảnh, chuẩn bị tensor, gọi model và vẽ các phương tiện được phát hiện.
 
@@ -167,4 +167,4 @@ Các ca kiểm tra bảo vệ việc giữ ID qua lượt bỏ dò, nối lại 
 & '.\.venv\Scripts\python.exe' -m unittest discover -s tests -v
 ```
 
-`tests/CoreCheck.java` chạy phần lõi Java thật của APK trên JVM. Nó kiểm tra thêm việc giải mã raw output ONNX cho ra cùng ba phương tiện với Python. Kiểm tra JVM và build APK cần được bổ sung bằng lần chạy thực tế trên QDC trước khi đánh giá khả năng vận hành trên thiết bị.
+`tests/CoreCheck.java` chạy phần lõi Java thật của APK trên JVM, kiểm tra thêm việc giải mã raw output ONNX cho ra cùng ba phương tiện với Python. Các lượt chạy thực tế trên QDC và dữ liệu từng frame được lưu trong `evidence/qdc/benchmark-final`.

@@ -199,4 +199,31 @@ Các ca kiểm tra bảo vệ việc giữ ID qua lượt bỏ dò, nối lại 
 & '.\.venv\Scripts\python.exe' -m unittest discover -s tests -v
 ```
 
-`tests/CoreCheck.java` chạy phần lõi Java thật của APK trên JVM. Nó kiểm tra thêm việc giải mã raw output ONNX cho ra cùng ba phương tiện với Python. Kiểm tra JVM và build APK cần được bổ sung bằng lần chạy thực tế trên QDC trước khi đánh giá khả năng vận hành trên thiết bị.
+`tests/CoreCheck.java` chạy phần lõi Java thật của APK trên JVM, kiểm tra thêm việc giải mã raw output ONNX cho ra cùng ba phương tiện với Python. Dữ liệu chạy thực tế trên QDC nằm trong `evidence/qdc/benchmark-final`.
+
+## Kết quả QDC của bản nộp
+
+Thiết bị báo Qualcomm Art for arm64, SM8975, Android 17. Mỗi chế độ được đo ba lượt, xoay vòng thứ tự. Các giá trị dưới đây là trung vị theo chế độ, lấy từ log đã đối chiếu từng frame.
+
+| Chế độ | Inference ms | FPS đầu ra | p95 ms | Trễ deadline % | Frame bỏ |
+|---|---:|---:|---:|---:|---:|
+| Mọi frame | 25,0 | 15,01 | 66,3 | 5,0 | 0 |
+| Mỗi 3 frame | 45,2 | 14,10 | 118,3 | 43,7 | 18 |
+| Thích nghi | 31,3 | 14,01 | 83,2 | 18,7 | 20 |
+
+p95 đo từ mốc phát dự kiến đến khi giao diện vẽ xong. Tỷ lệ trễ tính cả slot hoàn thành muộn và slot bị bỏ. p95 được đọc cùng tỷ lệ bỏ frame. Số đếm chiều dương lần lượt nằm trong các khoảng 4–4, 0–0 và 1–2 giữa ba lượt của từng chế độ. Đây là số dự đoán, cần nhãn độc lập để đánh giá độ chính xác.
+
+Log gốc, bảng CSV tổng hợp và SHA-256 của APK đã cài nằm trong [evidence/qdc](evidence/qdc). Các lượt quay màn hình trong video là lượt demo riêng, có thể có số đo khác với bộ benchmark khi bật quay màn hình.
+
+## Đối chiếu sản phẩm cần nộp
+
+| Mục trong đề | Sản phẩm |
+|---|---|
+| Source code trên GitHub | Repo Public hiện tại |
+| Model hoặc link tải | `models/yolo26n.onnx` trong ZIP và model trong release |
+| README mô tả bài toán, kiến trúc, cài và chạy | File này, `docs/LEARNING.md`, `docs/QDC.md` |
+| Video demo 2–5 phút | `demo/MotoEdgeRT_Demo.mp4`, 2 phút 30 giây, có chú thích tiếng Việt |
+| Báo cáo ngắn | `report/BaoCao_MotoEdgeRT.docx` và PDF trong ZIP, bản sao ở `docs/report/` |
+| APK Android | `app/MotoEdgeRT-0.3.0-debug.apk` trong ZIP và APK trong release |
+
+[Checklist theo đề](docs/SUBMISSION_CHECKLIST.md) ghi vị trí bằng chứng cho từng yêu cầu kỹ thuật. Bản này dùng CPU và lịch theo thời gian với model 640. Tracker và chính sách thích nghi còn cần đánh giá trên nhiều clip có nhãn.

@@ -1,0 +1,44 @@
+{
+  "validated_runs": 9,
+  "summary": [
+    {
+      "mode": "every",
+      "runs": 3,
+      "median_inference_ms": 25.00381925333334,
+      "median_delivered_fps": 15.01003570011257,
+      "median_p95_ms": 66.259622,
+      "median_deadline_miss_percent": 5.0,
+      "median_dropped_frames": 0,
+      "min_positive_count": 4,
+      "max_positive_count": 4,
+      "min_detector_calls": 300,
+      "max_detector_calls": 300
+    },
+    {
+      "mode": "periodic",
+      "runs": 3,
+      "median_inference_ms": 45.15347552000001,
+      "median_delivered_fps": 14.104172122716026,
+      "median_p95_ms": 118.276877,
+      "median_deadline_miss_percent": 43.666666666666664,
+      "median_dropped_frames": 18,
+      "min_positive_count": 0,
+      "max_positive_count": 0,
+      "min_detector_calls": 96,
+      "max_detector_calls": 100
+    },
+    {
+      "mode": "adaptive",
+      "runs": 3,
+      "median_inference_ms": 31.269308376744206,
+      "median_delivered_fps": 14.008210968892259,
+      "median_p95_ms": 83.23974,
+      "median_deadline_miss_percent": 18.666666666666668,
+      "median_dropped_frames": 20,
+      "min_positive_count": 1,
+      "max_positive_count": 2,
+      "min_detector_calls": 206,
+      "max_detector_calls": 215
+    }
+  ]
+}

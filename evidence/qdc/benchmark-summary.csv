@@ -1,0 +1,4 @@
+mode,runs,median_inference_ms,median_delivered_fps,median_p95_ms,median_deadline_miss_percent,median_dropped_frames,min_positive_count,max_positive_count,min_detector_calls,max_detector_calls
+every,3,25.00381925333334,15.01003570011257,66.259622,5.0,0,4,4,300,300
+periodic,3,45.15347552000001,14.104172122716026,118.276877,43.666666666666664,18,0,0,96,100
+adaptive,3,31.269308376744206,14.008210968892259,83.23974,18.666666666666668,20,1,2,206,215

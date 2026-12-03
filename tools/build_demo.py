@@ -63,7 +63,6 @@ def main():
         'APK 0.3.0 chạy trên thiết bị Qualcomm Device Cloud.',
         'Đầu vào là clip giao thông lưu ngay trên Android.',
         'YOLO phát hiện xe. Tracker giữ ID. Bộ đếm xác nhận lượt qua vạch.',
-        'Video trình bày kiến trúc, ba lượt chạy thật và kết quả đo.',
     ):
         y = wrapped(draw,text,70,y,size=42)+55
     wrapped(draw,'Bản ghi màn hình phát ở tốc độ gốc. Phần suy luận chạy trên CPU của thiết bị.',70,1610,size=34)
@@ -84,7 +83,10 @@ def main():
     if any(not group for group in groups.values()):
         raise ValueError('Benchmark data must contain all three modes.')
     results,draw = page('Đọc kết quả cùng giới hạn')
-    wrapped(draw,'Số đo trên thiết bị. Bảng dùng trung vị của các lần chạy cùng chế độ.',70,360,size=38)
+    caption = ('Ba lượt demo có quay màn hình. Số đo lấy từ log của từng lượt.'
+        if args.benchmark.resolve() == args.recordings.resolve()
+        else 'Số đo trên thiết bị. Bảng dùng trung vị của các lần chạy cùng chế độ.')
+    wrapped(draw,caption,70,360,size=38)
     x_positions = (70,360,540,720,900)
     for x,text in zip(x_positions,('Chế độ','Infer.','FPS','p95','Trễ')):
         draw.text((x,550),text,font=fonts[34],fill=ACCENT)

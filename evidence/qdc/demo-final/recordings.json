@@ -1,0 +1,11 @@
+{
+  "every-01": {
+    "raw_recording_sha256": "fd96020e472e6c80b14d6f55ba1ebaed675f2c22c6680b2e1e2a84613b269607"
+  },
+  "periodic-01": {
+    "raw_recording_sha256": "ab65b69ef5ce605a6f5c72a906ae32b2448d5764699f00ffc90124f3e728d3b5"
+  },
+  "adaptive-01": {
+    "raw_recording_sha256": "5308c3d8c30cd13662ea60d0b0ce717ba8c7221b931646c158bd83e13ffda04b"
+  }
+}

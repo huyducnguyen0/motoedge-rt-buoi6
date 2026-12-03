@@ -1,0 +1,14 @@
+{
+  "device": "QUALCOMM Art for arm64",
+  "soc": "SM8975",
+  "android": "17",
+  "app_version": "0.3.0",
+  "apk_sha256": "55e511eaea389a5f73ee4c18c772ae5ef8f9a5bbf850acf19617da0f24663e81",
+  "installed_apk_matches_submission": true,
+  "model_sha256": "236833a5d62c4ef098b44530fc4a1b9ae9c1a5be7236dcecc6dd634150d2f17e",
+  "sample_sha256": "386478446b6a13bab1ce103fc36a7885a6403976a8ec70784f28d0c2f68c0c5e",
+  "benchmark_runs": 9,
+  "screen_recordings": 3,
+  "inference_backend": "CPU",
+  "intra_op_threads": 4
+}

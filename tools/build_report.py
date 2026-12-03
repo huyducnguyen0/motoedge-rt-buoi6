@@ -45,6 +45,7 @@ def main():
     parser.add_argument('--runs', type=Path, required=True)
     parser.add_argument('--output', type=Path, default=ROOT/'docs'/'report'/'BaoCao_MotoEdgeRT.docx')
     parser.add_argument('--figure-dir', type=Path, default=ROOT/'.tools'/'report-work')
+    parser.add_argument('--screenshot',type=Path)
     args = parser.parse_args()
     runs = read_runs(args.runs)
     groups = {mode:[run for run in runs if run['mode']==mode] for mode in MODE_NAMES}
@@ -102,6 +103,8 @@ def main():
             'Mobile Session','https://qdc.qualcomm.com/support/user-guide/interactive-sessions/interact-with-devices/mobile-session'),
         '[[FN_VIDEO]]': ('Nick Nguyen, video gốc theo CC BY-SA 2.0. Bản dùng trong dự án lấy 20 giây đầu, 15 FPS. ',
             'Hanoi traffic','https://commons.wikimedia.org/wiki/File:Hanoi_traffic.ogv'),
+        '[[FN_CODE]]': ('Nguyễn Huy Đức, MotoEdge RT, phiên bản 0.3.0, mã nguồn và dữ liệu thử nghiệm. ',
+            'Kho mã nguồn GitHub','https://github.com/huyducnguyen0/motoedge-rt-buoi6'),
     }
 
     def add_note(paragraph, marker):
@@ -256,6 +259,8 @@ def main():
               'kích thước nguồn 400×300. Android giải mã ra Bitmap 640×480. '
               'Cả ba chế độ dùng lớp xe máy, vạch dọc ở 50%, cùng model và cùng ngưỡng. '
               'Mỗi lượt warm-up ba lần trước phép đo.', '[[FN_VIDEO]]')
+    paragraph(f'Bộ số liệu gồm {len(runs)} lượt hoàn thành. Script xoay vòng thứ tự ba chế độ theo lần lặp. '
+              'Các lượt benchmark được thu riêng với các lượt quay màn hình trong video demo.')
     result_rows = []
     count_rows = []
     for mode,group in groups.items():
@@ -282,7 +287,7 @@ def main():
 
     doc.add_page_break()
     doc.add_heading('Minh họa và sản phẩm nộp',level=1)
-    candidates = list(args.runs.glob('every-*/screen.png'))
+    candidates = [args.screenshot] if args.screenshot else list(args.runs.glob('every-*/screen.png'))
     if not candidates:
         raise ValueError('Need a screenshot from an every-frame QDC run.')
     args.figure_dir.mkdir(parents=True,exist_ok=True)
@@ -302,6 +307,7 @@ def main():
         ('Báo cáo','report/BaoCao_MotoEdgeRT.docx và bản PDF'),
         ('Ứng dụng','app/MotoEdgeRT-0.3.0-debug.apk'),
     ],[1.25,5.25])
+    paragraph('Mã nguồn, log gốc và hướng dẫn tái lập được lưu cùng phiên bản trên GitHub.', '[[FN_CODE]]')
     doc.add_heading('Giới hạn và hướng cải thiện',level=1)
     paragraph('Bản triển khai đã xác nhận inference, logic đếm và giao diện trên Android QDC. '
               'Mẫu clip còn nhỏ và thấp độ phân giải. Các trường hợp xe sát nhau, che khuất và ID bị đổi '

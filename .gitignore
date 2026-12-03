@@ -16,4 +16,5 @@ data/*.mp4
 *.key
 submission/
 demo/
+~$*
 
